@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RestReminder/RestReminder.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RestReminder.SelfTest/RestReminder.SelfTest.csproj" />
+  </Folder>
+</Solution>

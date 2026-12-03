@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- 托盘改为纯 Win32 后不再需要 WinForms：省掉 System.Windows.Forms、
+         System.Drawing.Common 与 gdiplus.dll 这一整条图形依赖链。 -->
+    <UseWindowsForms>false</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <!-- 各源码文件均使用显式 using，保持关闭以避免意外引入额外命名空间。 -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>RestReminder</AssemblyName>
+    <RootNamespace>RestReminder</RootNamespace>
+    <AssemblyVersion>1.0.1.0</AssemblyVersion>
+    <!-- 常驻托盘程序只有一个 UI 线程、分配极少：关闭后台 GC，
+         少一个 GC 线程及其堆段预留；开启保守内存策略让 GC 及时归还内存。 -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.Conserve" Value="1" />
+  </ItemGroup>
+
+</Project>

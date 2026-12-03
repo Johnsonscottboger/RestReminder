@@ -1,0 +1,55 @@
+<Window x:Class="RestReminder.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="RestReminder 设置" Width="430" Height="540"
+        MinWidth="400" MinHeight="420"
+        WindowStyle="SingleBorderWindow" ResizeMode="CanResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        Background="#20242B">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="22">
+            <TextBlock Text="时长设置" FontSize="14" Foreground="#E8EBF0" Margin="0,0,0,12"/>
+
+            <TextBlock Text="连续使用多久提醒（分钟）" FontSize="11.5" Foreground="#98A2B0"/>
+            <TextBox x:Name="WorkBox" Margin="0,4,0,12" Padding="7" Background="#1B1F26"
+                     Foreground="#E8EBF0" BorderBrush="#39404B" FontFamily="Consolas"/>
+
+            <TextBlock Text="一次休息时长（分钟）" FontSize="11.5" Foreground="#98A2B0"/>
+            <TextBox x:Name="RestBox" Margin="0,4,0,12" Padding="7" Background="#1B1F26"
+                     Foreground="#E8EBF0" BorderBrush="#39404B" FontFamily="Consolas"/>
+
+            <TextBlock Text="未休息时重复提醒间隔（分钟）" FontSize="11.5" Foreground="#98A2B0"/>
+            <TextBox x:Name="NagBox" Margin="0,4,0,12" Padding="7" Background="#1B1F26"
+                     Foreground="#E8EBF0" BorderBrush="#39404B" FontFamily="Consolas"/>
+
+            <TextBlock Text="休息中允许的零星输入容差（秒）" FontSize="11.5" Foreground="#98A2B0"/>
+            <TextBox x:Name="GraceBox" Margin="0,4,0,12" Padding="7" Background="#1B1F26"
+                     Foreground="#E8EBF0" BorderBrush="#39404B" FontFamily="Consolas"/>
+
+            <TextBlock Text="稍后提醒推迟（分钟）" FontSize="11.5" Foreground="#98A2B0"/>
+            <TextBox x:Name="SnoozeBox" Margin="0,4,0,18" Padding="7" Background="#1B1F26"
+                     Foreground="#E8EBF0" BorderBrush="#39404B" FontFamily="Consolas"/>
+
+            <TextBlock Text="行为" FontSize="14" Foreground="#E8EBF0" Margin="0,0,0,10"/>
+            <CheckBox x:Name="AutoDndBox" Content="投屏 / 全屏 / 演示时自动勿扰" FontSize="12"
+                      Foreground="#E8EBF0" Margin="0,0,0,9"/>
+            <CheckBox x:Name="SoundBox" Content="提醒时播放提示音" FontSize="12"
+                      Foreground="#E8EBF0" Margin="0,0,0,9"/>
+            <CheckBox x:Name="AutoStartBox" Content="开机自动启动" FontSize="12"
+                      Foreground="#E8EBF0" Margin="0,0,0,18"/>
+
+            <TextBlock x:Name="PathText" FontSize="10.5" Foreground="#6F7885"
+                       TextWrapping="Wrap" Margin="0,0,0,16"/>
+
+            <StackPanel Orientation="Horizontal">
+                <Button Content="保存" Click="OnSave" Padding="16,8" Margin="0,0,10,0"
+                        Background="#85B7EB" Foreground="#15181D" BorderThickness="0"/>
+                <Button Content="取消" Click="OnCancel" Padding="16,8"
+                        Background="#272C35" Foreground="#E8EBF0" BorderBrush="#39404B"/>
+            </StackPanel>
+
+            <TextBlock Text="说明：短空闲（未达到休息时长）仍按工作中处理，账户持续累计；只有连续空闲达标才判定为真的休息并清零。"
+                       FontSize="11" Foreground="#6F7885" TextWrapping="Wrap" Margin="0,18,0,0"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

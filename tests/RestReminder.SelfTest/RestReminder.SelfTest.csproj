@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>RestReminder.SelfTest</RootNamespace>
+  </PropertyGroup>
+
+  <!-- 直接链接纯逻辑源文件，零 NuGet 依赖，可离线运行 -->
+  <ItemGroup>
+    <Compile Include="../../src/RestReminder/Core/ReminderState.cs" Link="Core/ReminderState.cs" />
+    <Compile Include="../../src/RestReminder/Core/ReminderSettings.cs" Link="Core/ReminderSettings.cs" />
+    <Compile Include="../../src/RestReminder/Core/ReminderStateMachine.cs" Link="Core/ReminderStateMachine.cs" />
+    <Compile Include="../../src/RestReminder/Core/AutoStartManager.cs" Link="Core/AutoStartManager.cs" />
+    <Compile Include="../../src/RestReminder/Core/SessionRecord.cs" Link="Core/SessionRecord.cs" />
+    <Compile Include="../../src/RestReminder/Core/SessionTracker.cs" Link="Core/SessionTracker.cs" />
+    <Compile Include="../../src/RestReminder/Core/HistoryStore.cs" Link="Core/HistoryStore.cs" />
+    <Compile Include="../../src/RestReminder/Core/HistoryQuery.cs" Link="Core/HistoryQuery.cs" />
+    <Compile Include="../../src/RestReminder/Core/TimerState.cs" Link="Core/TimerState.cs" />
+    <Compile Include="../../src/RestReminder/Core/TimerStateStore.cs" Link="Core/TimerStateStore.cs" />
+  </ItemGroup>
+
+</Project>
